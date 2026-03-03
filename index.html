@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFC Cafe - Jaipur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #ff6b35;
+            --secondary: #2d3436;
+            --accent: #e17055;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+        }
+        
+        body {
+            background-color: #fafafa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.4);
+        }
+        
+        /* Menu Section */
+        .menu-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .menu-category {
+            margin-bottom: 60px;
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .menu-item-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .menu-item-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .menu-item-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* About Section */
+        .about-section {
+            background: var(--secondary);
+            color: white;
+            padding: 80px 20px;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        footer p {
+            opacity: 0.8;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .scroll-top:hover {
+            transform: scale(1.1);
+        }
+        /* Fade-in Animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero Animation */
+.hero-content h1,
+.hero-content p,
+.hero-content .btn {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: heroFade 1s ease forwards;
+}
+
+.hero-content p {
+    animation-delay: 0.3s;
+}
+
+.hero-content .btn {
+    animation-delay: 0.6s;
+}
+
+@keyframes heroFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">🍔 TFC Cafe</a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to TFC Cafe</h1>
+            <p>Delicious Indo-Chinese & Fast Food in Jaipur</p>
+            <a href="#menu" class="btn">View Our Menu</a>
+        </div>
+    </section>
+    
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <h2 class="section-title">Our Menu</h2>
+        
+        <!-- Starters -->
+        <div class="menu-category">
+            <h3 class="category-title">🥗 Starters</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Chilli Potato</span>
+                        <span class="menu-item-price">₹199</span>
+                    </div>
+                    <p class="menu-item-desc">Crispy fried potato fingers in spicy, tangy Indo-Chinese sauce</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Honey Chilli Potato</span>
+                        <span class="menu-item-price">₹219</span>
+                    </div>
+                    <p class="menu-item-desc">Crispy potato fingers coated in sweet and spicy honey-chilli glaze</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Paneer 65</span>
+                        <span class="menu-item-price">₹239</span>
+                    </div>
+                    <p class="menu-item-desc">Crispy paneer chunks with perfect masala kick</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Veg Manchurian Dry</span>
+                        <span class="menu-item-price">₹199</span>
+                    </div>
+                    <p class="menu-item-desc">Crispy veg balls in fiery Manchurian sauce with onions & capsicum</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Chilli Paneer</span>
+                        <span class="menu-item-price">₹299</span>
+                    </div>
+                    <p class="menu-item-desc">Crispy paneer cubes in spicy, tangy chilli sauce</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Paneer Manchurian</span>
+                        <span class="menu-item-price">₹249</span>
+                    </div>
+                    <p class="menu-item-desc">Soft paneer with bold Manchurian flavours</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Noodles -->
+        <div class="menu-category">
+            <h3 class="category-title">🍜 Noodles</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Veg Chowmein</span>
+                        <span class="menu-item-price">₹179</span>
+                    </div>
+                    <p class="menu-item-desc">Stir-fried noodles with veggies, soy sauce & spices</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Hakka Noodles</span>
+                        <span class="menu-item-price">₹199</span>
+                    </div>
+                    <p class="menu-item-desc">Soft, springy noodles with fresh vegetables</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Chilli Garlic Noodles</span>
+                        <span class="menu-item-price">₹199</span>
+                    </div>
+                    <p class="menu-item-desc">Veggies, spicy garlic & perfectly cooked noodles</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Singapore Noodles</span>
+                        <span class="menu-item-price">₹229</span>
+                    </div>
+                    <p class="menu-item-desc">Khatta, meetha, teekha Singapore noodles</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Burgers & Sandwiches -->
+        <div class="menu-category">
+            <h3 class="category-title">🍔 Burgers & Sandwiches</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Veg Sandwich</span>
+                        <span class="menu-item-price">₹99</span>
+                    </div>
+                    <p class="menu-item-desc">Grilled sandwich with crunchy veggies & flavorful spices</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Grill Sandwich</span>
+                        <span class="menu-item-price">₹119</span>
+                    </div>
+                    <p class="menu-item-desc">Freshly grilled with crunchy veggies & creamy sauces</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Tandoori Cheese Sandwich</span>
+                        <span class="menu-item-price">₹139</span>
+                    </div>
+                    <p class="menu-item-desc">Grilled sandwich with melted cheese & smoky tandoori flavors</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Veg Burger</span>
+                        <span class="menu-item-price">₹119</span>
+                    </div>
+                    <p class="menu-item-desc">Classic veg patty with fresh veggies & sauces</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Cheese Burger</span>
+                        <span class="menu-item-price">₹159</span>
+                    </div>
+                    <p class="menu-item-desc">Juicy patty topped with melted cheese & fresh veggies</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Makhani Cheese Burger</span>
+                        <span class="menu-item-price">₹179</span>
+                    </div>
+                    <p class="menu-item-desc">Juicy burger with creamy makhani sauce & melted cheese</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pizza -->
+        <div class="menu-category">
+            <h3 class="category-title">🍕 Pizza</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Margherita Pizza</span>
+                        <span class="menu-item-price">₹219</span>
+                    </div>
+                    <p class="menu-item-desc">Classic with rich tomato sauce & gooey mozzarella</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Cheese Pizza</span>
+                        <span class="menu-item-price">₹249</span>
+                    </div>
+                    <p class="menu-item-desc">Loaded with gooey melted cheese</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Double Cheese Pizza</span>
+                        <span class="menu-item-price">₹369</span>
+                    </div>
+                    <p class="menu-item-desc">Twice the cheese, double the delight</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Tandoori Pizza</span>
+                        <span class="menu-item-price">₹379</span>
+                    </div>
+                    <p class="menu-item-desc">Smoky tandoori-style with veggies & cheese</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Paneer Pizza</span>
+                        <span class="menu-item-price">₹469</span>
+                    </div>
+                    <p class="menu-item-desc">Soft paneer cubes with melty cheese</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">TFC Special Pizza</span>
+                        <span class="menu-item-price">₹599</span>
+                    </div>
+                    <p class="menu-item-desc">Signature pizza with olives, sweet corn, paneer & mixed veggies</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Momos -->
+        <div class="menu-category">
+            <h3 class="category-title">🥟 Momos</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Steam Momos (6 pcs)</span>
+                        <span class="menu-item-price">₹139</span>
+                    </div>
+                    <p class="menu-item-desc">Soft and juicy steamed momos with fresh veggies</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Fried Momos (6 pcs)</span>
+                        <span class="menu-item-price">₹159</span>
+                    </div>
+                    <p class="menu-item-desc">Crispy golden fried momos with flavorful filling</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Paneer Momos</span>
+                        <span class="menu-item-price">₹199</span>
+                    </div>
+                    <p class="menu-item-desc">Steamed momos stuffed with soft, flavorful paneer</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Crunchy Momos (6 pcs)</span>
+                        <span class="menu-item-price">₹199</span>
+                    </div>
+                    <p class="menu-item-desc">Extra crispy momos with crunchy coating</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pasta -->
+        <div class="menu-category">
+            <h3 class="category-title">🍝 Pasta</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">White Sauce Pasta</span>
+                        <span class="menu-item-price">₹447</span>
+                    </div>
+                    <p class="menu-item-desc">Creamy, cheesy white sauce with veggies & herbs</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Red Sauce Pasta</span>
+                        <span class="menu-item-price">₹417</span>
+                    </div>
+                    <p class="menu-item-desc">Tangy tomato sauce with aromatic herbs & veggies</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Pink Sauce Pasta</span>
+                        <span class="menu-item-price">₹477</span>
+                    </div>
+                    <p class="menu-item-desc">Perfect blend of creamy white & tangy red sauce</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Shakes -->
+        <div class="menu-category">
+            <h3 class="category-title">🥤 Shakes</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Oreo Shake</span>
+                        <span class="menu-item-price">₹188</span>
+                    </div>
+                    <p class="menu-item-desc">Creamy vanilla shake with crunchy Oreo cookies</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Kitkat Shake</span>
+                        <span class="menu-item-price">₹188</span>
+                    </div>
+                    <p class="menu-item-desc">Creamy shake with KitKat chocolate pieces</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Strawberry Shake</span>
+                        <span class="menu-item-price">₹129</span>
+                    </div>
+                    <p class="menu-item-desc">Made with fresh strawberries</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Vanilla Shake</span>
+                        <span class="menu-item-price">₹129</span>
+                    </div>
+                    <p class="menu-item-desc">Rich vanilla ice cream with chilled milk</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cold Coffee -->
+        <div class="menu-category">
+            <h3 class="category-title">☕ Cold Coffee</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Cold Coffee</span>
+                        <span class="menu-item-price">₹99</span>
+                    </div>
+                    <p class="menu-item-desc">Classic chilled coffee blended to perfection</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Cold Coffee with Ice Cream</span>
+                        <span class="menu-item-price">₹139</span>
+                    </div>
+                    <p class="menu-item-desc">Rich cold coffee topped with a scoop of ice cream</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Chocolate Coffee</span>
+                        <span class="menu-item-price">₹139</span>
+                    </div>
+                    <p class="menu-item-desc">Heavenly mix of coffee and chocolate</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Snacks -->
+        <div class="menu-category">
+            <h3 class="category-title">🍟 Snacks</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Salted Fries</span>
+                        <span class="menu-item-price">₹99</span>
+                    </div>
+                    <p class="menu-item-desc">Golden fries with a salty twist</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Cheese Loaded Fries</span>
+                        <span class="menu-item-price">₹179</span>
+                    </div>
+                    <p class="menu-item-desc">Perfectly salted fries smothered in rich cheese</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Peri Peri Loaded Fries</span>
+                        <span class="menu-item-price">₹159</span>
+                    </div>
+                    <p class="menu-item-desc">Fries tossed in spicy peri peri powder & sauce</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Spring Roll</span>
+                        <span class="menu-item-price">₹159</span>
+                    </div>
+                    <p class="menu-item-desc">Crispy golden rolls with flavorful veggies</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Maggi -->
+        <div class="menu-category">
+            <h3 class="category-title">🍜 Maggi</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Masala Maggi</span>
+                        <span class="menu-item-price">₹119</span>
+                    </div>
+                    <p class="menu-item-desc">Classic Maggi with special Indian masala</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Vegetable Maggi</span>
+                        <span class="menu-item-price">₹139</span>
+                    </div>
+                    <p class="menu-item-desc">Loaded with fresh veggies & flavorful spices</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Cheese Maggi</span>
+                        <span class="menu-item-price">₹139</span>
+                    </div>
+                    <p class="menu-item-desc">Hot Maggi topped with melted cheese</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Paneer Maggi</span>
+                        <span class="menu-item-price">₹179</span>
+                    </div>
+                    <p class="menu-item-desc">Flavorful fusion of soft paneer cubes & spicy Maggi</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Rice -->
+        <div class="menu-category">
+            <h3 class="category-title">🍚 Rice</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Veg Fried Rice</span>
+                        <span class="menu-item-price">₹199</span>
+                    </div>
+                    <p class="menu-item-desc">Aromatic basmati rice with fresh veggies, soy & garlic</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Manchurian Rice</span>
+                        <span class="menu-item-price">₹250</span>
+                    </div>
+                    <p class="menu-item-desc">Fried rice tossed with spicy Manchurian gravy & crunchy veggies</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cakes -->
+        <div class="menu-category">
+            <h3 class="category-title">🎂 Cakes</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Chocolate Cake (450g)</span>
+                        <span class="menu-item-price">₹900</span>
+                    </div>
+                    <p class="menu-item-desc">Delicious chocolate flavor cake</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>About TFC Cafe</h2>
+                <p>Welcome to TFC Cafe - your favorite destination for delicious Indo-Chinese cuisine and fast food in Jaipur! We're dedicated to serving the most flavorful dishes made with fresh ingredients and authentic spices.</p>
+                <p>From crispy starters to cheesy pizzas, from steaming momos to refreshing shakes - we have something for everyone!</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Address:</strong><br>
+                            Agra Rd, near Amul Parlour,<br>
+                            Chander Nagar, Prem Nagar,<br>
+                            Jaipur, Rajasthan 302031
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <strong>Hours:</strong><br>
+                            Open Daily - 11:00 AM to 10:00 PM
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <p>🍔 TFC Cafe - Delicious Food, Happy Moments</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Follow us on social media for updates & offers!</p>
+    </footer>
+    
+    <!-- Scroll to top button -->
+    <button class="scroll-top" onclick="scrollToTop()">↑</button>
+    
+    <script>
+        // Toggle mobile menu
+        function toggleMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('active');
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Close mobile menu after click
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+        
+        // Scroll to top button visibility
+        window.addEventListener('scroll', function() {
+            const scrollBtn = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollBtn.style.display = 'block';
+            } else {
+                scrollBtn.style.display = 'none';
+            }
+        });
+        
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        // Add fade-in class to all menu items and sections
+document.querySelectorAll('.menu-item, .category-title, .section-title').forEach(el => {
+    el.classList.add('fade-in');
+});
+
+// Scroll animation using Intersection Observer
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, {
+    threshold: 0.2
+});
+
+document.querySelectorAll('.fade-in').forEach(el => {
+    observer.observe(el);
+});
+    </script>
+</body>
+</html>
